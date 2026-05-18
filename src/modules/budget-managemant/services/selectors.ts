@@ -1,18 +1,19 @@
 import { AppState } from "../../../services/appState";
 
+// TODO: Add Prefixes
 export const selectBudgetManagementLoaders = (state: AppState) =>
-  state.budgetManagementSettings.loaders;
+  state["bm_budgetManagement"].loaders;
 export const selectBudgetRevisionList = (state: AppState) =>
-  state.budgetManagementSettings.revisionList;
+  state["bm_budgetManagement"].revisionList;
 export const selectBudgetGenerationSubtypes = (state: AppState) =>
-  state.budgetManagementSettings.generationSubtypes;
+  state["bm_budgetManagement"].generationSubtypes;
 export const selectBudgetRevisionDetails = (state: AppState) =>
-  state.budgetManagementSettings.revisionDetails;
+  state["bm_budgetManagement"].revisionDetails;
 export const selectGenerationSubtypes = (state: AppState) =>
-  state.budgetManagementSettings.generationSubtypes;
+  state["bm_budgetManagement"].generationSubtypes;
 export const selectBudgetSettingsSubtypes = (state: AppState) =>
-  state.budgetManagementSettings.settingsSubtypes;
+  state["bm_budgetManagement"].settingsSubtypes;
 export const selectSettingsSubtypesLoader = (state: AppState) =>
-  state.budgetManagementSettings.loaders.settingsSubtypes;
+  state["bm_budgetManagement"].loaders.settingsSubtypes;
 export const selectModifySubtypesLoader = (state: AppState) =>
-  state.budgetManagementSettings.loaders.modifySubtypes;
+  state["bm_budgetManagement"].loaders.modifySubtypes;

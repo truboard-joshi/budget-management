@@ -58,7 +58,7 @@ import {
   GenerationSubtype,
 } from "./dataTypes";
 import { SagaIterator } from "redux-saga";
-import { selectAccessToken } from "../../settings/services/selectors";
+import { selectAccessToken, selectUserInfo } from "../../settings/services/selectors";
 import { CustomAPIResponseError } from "../../../services/errors";
 import { showToast } from "../../../layouts/tailwind/common/Toast";
 
@@ -434,7 +434,7 @@ function* handleModifyGenerationSubtypes(
     if (!token) throw new Error("Access Token required");
 
     const userInfo: { email?: string } | undefined =
-      yield select(selectOAuthUserInfo);
+      yield select(selectUserInfo);
     const userEmail = action.userEmail || userInfo?.email || "";
 
     yield call(modifyGenerationSubtypesAPI, token, userEmail, action.body);

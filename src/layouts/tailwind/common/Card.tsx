@@ -1,19 +1,20 @@
-import clsx from "clsx";
-import React from "react";
+import React, { ReactNode } from "react";
+import { cn } from "../../../utils/cn";
 
 type CardProps = {
   title?: string;
-  description?: string;
-  icon?: string;
-  image?: string;
+  description?: string | ReactNode;
+  icon?: string; // Path to an SVG or other image icon
+  image?: string; // Path to an SVG or other image icon
   withBorder?: boolean;
+  headingBorder?: boolean;
   shadow?: string;
   radius?: string;
-  children?: React.ReactNode;
+  padding?: string; // Optional Tailwind padding class
+  titlePadding?: string; // Optional Tailwind padding class
+  children?: ReactNode; // Allows additional custom content
+  sideButtons?: ReactNode; // For buttons or actions on the side of the header
   className?: string;
-  contentClassName?: string;
-  titleClass?: string;
-  align?: "left" | "center" | "right";
 } & React.HTMLProps<HTMLDivElement>;
 
 const Card: React.FC<CardProps> = ({
@@ -22,32 +23,55 @@ const Card: React.FC<CardProps> = ({
   icon,
   image,
   withBorder,
-  shadow = "shadow-sm",
-  radius = "rounded",
+  headingBorder,
+  shadow = "shadow",
+  radius = "rounded", // Using custom radius defined in Tailwind config
+  padding = "p-1", // Using custom padding defined in Tailwind config
+  titlePadding = "pl-2",
   children,
+  sideButtons,
   className,
-  contentClassName = "p-2",
-  titleClass,
-  align = "left",
   ...props
 }) => {
-  const justifyClass = {
-    left: "justify-start",
-    center: "justify-center",
-    right: "justify-end",
-  };
   return (
-    <div className={clsx("overflow-visible bg-white", withBorder && "border border-truboard-primary-200", shadow, radius, className)} {...props}>
-      {image && <img src={image} alt='image' className='w-full h-fit' />}
-      <div className={clsx(contentClassName)}>
-        {(title || icon) && (
-          <div className={clsx("flex items-center space-x-1.5 mb-1", justifyClass[align])}>
-            {icon && <img src={icon} alt='icon' className='w-6 h-6' />}
-            {title && <div className={clsx("text-base font-semibold text-truboard-primary", titleClass)}>{title}</div>}
-          </div>
-        )}
-        {description && <p className='text-truboard-dark text-lg mb-2'>{description}</p>}
-        {children}
+    <div
+      className={`overflow-y-scroll:auto bg-white ${className} ${withBorder ? "border border-truboard-primary-200" : ""
+        } ${shadow} ${radius}`}
+      {...props}
+    >
+      {image && <img src={image} alt="icon" className="w-full h-fit" />}
+      <div className={padding}>
+        <div
+          className={cn(
+            "flex justify-between items-center",
+            headingBorder ? "border-b border-truboard-primary-200" : "",
+          )}
+        >
+          {title && (
+            <div
+              className={cn(
+                "pb-1 flex items-center space-x-1.5",
+                headingBorder ? "border-b border-truboard-primary-200" : "",
+              )}
+            >
+              {icon && (
+                <img src={icon} alt="icon" className="w-6 h-6" /> // Icon size
+              )}
+              <h2
+                className={`text-md font-semibold text-truboard-primary ${titlePadding}`}
+              >
+                {title}
+              </h2>
+            </div>
+          )}
+          {sideButtons && <div className="ml-auto">{sideButtons}</div>}
+        </div>
+        <div className="space-y-1">
+          {description && (
+            <p className="text-truboard-dark text-lg">{description}</p>
+          )}
+          {children && <div className="text-md">{children}</div>}
+        </div>
       </div>
     </div>
   );

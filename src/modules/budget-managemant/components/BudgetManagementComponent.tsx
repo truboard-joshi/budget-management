@@ -45,10 +45,10 @@ import {
 } from "../services/dataTypes";
 import { showToast } from "../../../layouts/tailwind/common/Toast";
 import { Button, Select, Tabs } from "../../../layouts/tailwind/common";
+import { selectUserInfo } from "../../settings/services/selectors";
 
 interface BudgetManagementComponentProps {
   clientSlug: string | null;
-  tenantId: string | undefined;
   openUploadModal: boolean;
   setOpenUploadModal: (open: boolean) => void;
   setHeaderControls?: (controls: React.ReactNode) => void;
@@ -151,7 +151,7 @@ export function BudgetManagementComponent({
   const modifySubtypesLoading: boolean = useSelector(
     selectModifySubtypesLoader,
   );
-  const authUserInfo = useSelector(selectOAuthUserInfo);
+  const authUserInfo = useSelector(selectUserInfo);
 
   // generation subtypes dropdown options
   const generationSubtypesDropdown = useMemo(

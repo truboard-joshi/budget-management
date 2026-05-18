@@ -4,17 +4,18 @@ import { LOGOUT_REQUESTED } from "../modules/settings/services/types";
 import { prefix, storageKeys } from "../utils/constants";
 import storageData from "../utils/storage";
 import { budgetManagementReducer } from "../modules/budget-managemant/services/reducer";
+import settingsReducer from "../modules/settings/services/reducer";
 
 const storage = storageData;
 
 const config = {
   storage: storage,
   key: storageKeys.root,
-  whitelist: [`${prefix}_operationsPersistReducer`],
 };
 
 export const reducerMapper = {
   [`${prefix}_budgetManagement`]: budgetManagementReducer,
+  [`${prefix}_settings`]: settingsReducer,
 };
 
 const appReducer = combineReducers(reducerMapper);

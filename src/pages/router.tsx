@@ -6,7 +6,7 @@ import { UserInfo } from "../services/dataTypes";
 import BudgetManagementPage from "../modules/budget-managemant/pages/budget-management";
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { fetchUserPermissions, setAccessTokenFromHost, setUserInfoFromHost } from "../modules/settings/services/actions";
+import { fetchUserPermissions, setAccessTokenFromHost, setClientSlugFromHost, setUserInfoFromHost } from "../modules/settings/services/actions";
 
 // Layout for authenticated routes
 function AuthenticatedLayout() {
@@ -22,7 +22,7 @@ function AuthenticatedLayout() {
   );
 }
 
-function Router(props: { pageContainer?: boolean; PageContainer?: typeof PageContainer; accessToken?: string; userInfo?: UserInfo }) {
+function Router(props: { pageContainer?: boolean; PageContainer?: typeof PageContainer; accessToken?: string; userInfo?: UserInfo, clientSlug?: string }) {
     const dispatch = useDispatch();
 
   useEffect(() => {
@@ -35,6 +35,7 @@ function Router(props: { pageContainer?: boolean; PageContainer?: typeof PageCon
 
   useEffect(() => {
     if (props.userInfo) dispatch(setUserInfoFromHost(props.userInfo));
+    if (props.clientSlug) dispatch(setClientSlugFromHost(props.clientSlug))
   }, [props.userInfo]);
 
   return (
@@ -46,7 +47,7 @@ function Router(props: { pageContainer?: boolean; PageContainer?: typeof PageCon
             <BudgetManagementPage />
           }
         />
-        <Route path='/' element={<Navigate to='/dashboard' replace />} />
+        <Route path='/' element={<Navigate to='/budget-management' replace />} />
         <Route path='*' element={<NotFoundPage />} />
       </Route>
     </Routes>

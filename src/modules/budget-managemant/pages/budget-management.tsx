@@ -1,6 +1,6 @@
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import React from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { BudgetManagementComponent } from "../components/BudgetManagementComponent";
 
 import { showErrorToast } from "../../../utils";
@@ -11,6 +11,7 @@ import {
 import PageContainer from "../../../layouts/tailwind/layout/PageContainer";
 import { Button } from "../../../layouts/tailwind/common";
 import ErrorBoundary from "../../../error.boundary";
+import { selectClientSlug } from "../../settings/services/selectors";
 
 function FallbackComponent() {
   return (
@@ -29,19 +30,19 @@ const BudgetManagementPage = () => {
 
   const [openUploadModal, setOpenUploadModal] = useState<boolean>(false);
   const [headerControls, setHeaderControls] = useState<React.ReactNode>(null);
-
+  const clientSlug = useSelector(selectClientSlug)
   // const siteOptions = sites?.map((site) => ({
   //   value: String(site.id),
   //   label: site.siteName,
   // }));
 
-  const selectedClientTenantId = useMemo(() => {
-    const found = clientList.find((c) => c.slug === defaultClient);
-    return found?.tenant_id || undefined;
-  }, [clientList, defaultClient]);
+  // const selectedClientTenantId = useMemo(() => {
+  //   const found = clientList.find((c) => c.slug === defaultClient);
+  //   return found?.tenant_id || undefined;
+  // }, [clientList, defaultClient]);
 
   useEffect(() => {
-    if (!defaultClient) {
+    if (!clientSlug) {
       showErrorToast(
         "No client selected",
         "Please select a client to proceed.",
@@ -53,7 +54,7 @@ const BudgetManagementPage = () => {
       dispatch(fetchBudgetRevisionDetailsReset()); // Clear details when switching budget type
       dispatch(generationSubtypesReset()); // Clear subtypes when switching budget type
     };
-  }, [defaultClient]);
+  }, [clientSlug]);
 
   const HeaderButtons = () => {
     return (
@@ -73,6 +74,8 @@ const BudgetManagementPage = () => {
     );
   };
 
+  if (!clientSlug) return null;
+
   return (
     <ErrorBoundary fallback={<FallbackComponent />}>
       <Suspense
@@ -91,8 +94,7 @@ const BudgetManagementPage = () => {
           sideButtons={<HeaderButtons />}
         >
           <BudgetManagementComponent
-            clientSlug={defaultClient}
-            tenantId={selectedClientTenantId}
+            clientSlug={clientSlug}
             openUploadModal={openUploadModal}
             setOpenUploadModal={setOpenUploadModal}
             setHeaderControls={setHeaderControls}
