@@ -74,7 +74,7 @@ const BudgetManagementPage = () => {
     );
   };
 
-  if (!clientSlug) return null;
+  if (!clientSlug) return null; // TODO: Blank UI With header
 
   return (
     <ErrorBoundary fallback={<FallbackComponent />}>

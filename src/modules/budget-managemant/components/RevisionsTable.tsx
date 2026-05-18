@@ -222,7 +222,7 @@ export const RevisionsTable = memo(function RevisionsTable({
             columns={revisionColumns}
             stickyHeader
             filterable={false}
-            headerClassName="bg-truboard-primary-900 text-white"
+            headerClassName="bg-truboard-primary-900 text-white" // TODO: Update table
             loading={loaders}
           />
           {hasMore && (

@@ -22,6 +22,7 @@ function AuthenticatedLayout() {
   );
 }
 
+// TODO: USerinfo type check
 function Router(props: { pageContainer?: boolean; PageContainer?: typeof PageContainer; accessToken?: string; userInfo?: UserInfo, clientSlug?: string }) {
     const dispatch = useDispatch();
 
@@ -36,7 +37,7 @@ function Router(props: { pageContainer?: boolean; PageContainer?: typeof PageCon
   useEffect(() => {
     if (props.userInfo) dispatch(setUserInfoFromHost(props.userInfo));
     if (props.clientSlug) dispatch(setClientSlugFromHost(props.clientSlug))
-  }, [props.userInfo]);
+  }, [props.userInfo, props.clientSlug]);
 
   return (
     <Routes>

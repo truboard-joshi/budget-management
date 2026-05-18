@@ -15,7 +15,7 @@ const config = {
 
 export const reducerMapper = {
   [`${prefix}_budgetManagement`]: budgetManagementReducer,
-  [`${prefix}_settings`]: settingsReducer,
+  [`${prefix}_settings`]: settingsReducer, // TODO: Whitelist?!
 };
 
 const appReducer = combineReducers(reducerMapper);

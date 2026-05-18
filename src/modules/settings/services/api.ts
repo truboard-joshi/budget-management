@@ -5,7 +5,7 @@ import { LoginResponse, User, UserProfile } from "./dataTypes";
 export const loginAPI = async (username: string, password: string): Promise<LoginResponse | null> => {
   const url = `${API_ENDPOINT}/login/`;
   try {
-    const res: LoginResponse = await postData({ username, password }, url);
+    const res: LoginResponse = await postData(url, { username, password });
     return res;
   } catch (error: unknown) {
     console.log(`Error calling URL : ${url}`);

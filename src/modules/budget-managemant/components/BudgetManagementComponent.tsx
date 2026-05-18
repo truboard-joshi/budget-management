@@ -464,7 +464,7 @@ export function BudgetManagementComponent({
   }, [dispatch, clientSlug, selectedBudgetType, selectedFinancialYear]);
 
   const handleBudgetPost = useCallback(
-    (data) => {
+    (data: any) => { // TODO: TS
       if (!clientSlug) {
         showErrorToast(
           "Client information is missing. Please select a client and try again.",
