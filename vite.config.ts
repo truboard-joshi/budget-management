@@ -12,11 +12,8 @@ export default defineConfig({
       filename: "remoteEntry.js",
       exposes: {
         "./Router": "./src/pages/router.tsx",
-        "./DashboardRouter": "./src/modules/dashboards/index.tsx",
         "./reducerMapper": "./src/services/reducerMapper.ts",
         "./sagaMapper": "./src/services/sagaMapper.ts",
-        // Expose SiteOnboarding for host app
-        "./SiteOnboarding": "./src/modules/settings/site-onboarding/index.tsx",
       },
       shared: ["react", "react-dom", "react-redux", "react-router-dom", "react-datasheet-grid", "react-quill", "@reduxjs/toolkit"],
     }),

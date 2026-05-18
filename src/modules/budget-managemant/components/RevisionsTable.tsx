@@ -1,8 +1,8 @@
 import { useMemo, useCallback, memo } from "react";
 import React from "react";
-import { Card } from "../../../components/common";
-import Table from "../../../components/common/table";
-import { TableColumn } from "../../../components/common/table/types";
+import { Card } from "../../../layouts/tailwind/common";
+import Table from "../../../layouts/tailwind/common/table";
+import { TableColumn } from "../../../layouts/tailwind/common/table/types";
 import { BudgetRevisionListData } from "../services/dataTypes";
 import { Eye, EyeOff, ChevronDown } from "lucide-react";
 

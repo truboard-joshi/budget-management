@@ -1,6 +1,5 @@
 import { AppState } from "../../../services/appState";
 
-// TODO: Add Prefixes
 export const selectBudgetManagementLoaders = (state: AppState) =>
   state.budgetManagementSettings.loaders;
 export const selectBudgetRevisionList = (state: AppState) =>

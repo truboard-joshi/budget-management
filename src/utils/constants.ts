@@ -15,7 +15,7 @@ export enum FilterDurations {
   dateRange = "dateRange",
 }
 
-export const prefix = "unified";
+export const prefix = "bm";
 export const nodeEnv = import.meta.env.TB_NODE_ENV;
 export const showLabelCount = import.meta.env.TB_SHOW_LABEL_COUNT;
 export const formulaPageURL = import.meta.env.TB_REPORT_LOGS_PAGE_URL || "/dboard/formula-page";

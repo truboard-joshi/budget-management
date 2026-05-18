@@ -2,7 +2,7 @@ import { memo, useMemo } from "react";
 import { BudgetRevisionListData } from "../services/dataTypes";
 import dayjs from "dayjs";
 import { History } from "lucide-react";
-import { Input } from "../../../components/common";
+import { Input } from "../../../layouts/tailwind/common";
 
 interface RevisionDetailsBarProps {
   revision: BudgetRevisionListData;

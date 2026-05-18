@@ -2,7 +2,6 @@ import { combineReducers } from "redux";
 import { SettingsActions, SettingSideNavChangeAction } from "./actions";
 import * as settingTypes from "./types";
 import { UserInfo } from "../../../services/dataTypes";
-import siteOnboardingReducer from "../site-onboarding/services/reducer";
 
 type NavigationState = {
   sideNavOpen: boolean;
@@ -221,7 +220,6 @@ const settingsRootReducer = (state: SettingsState = initialState, action: Settin
 
 const settingsReducer = combineReducers({
   userSettings: settingsRootReducer,
-  siteOnboarding: siteOnboardingReducer,
 });
 
 export default settingsReducer;

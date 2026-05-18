@@ -1,5 +1,5 @@
 import { useState, useCallback, useMemo } from "react";
-import { Card, Button, Input } from "../../../components/common";
+import { Card, Button, Input } from "../../../layouts/tailwind/common";
 import { Trash2, Plus, RotateCcw, AlertCircle } from "lucide-react";
 import { GenerationSubtype } from "../services/dataTypes";
 

@@ -1,6 +1,6 @@
 import { useMemo, useState, useCallback, memo, useEffect } from "react";
 import { ChevronUp, ChevronDown, ChevronLeft } from "lucide-react";
-import { Card } from "../../../components/common";
+import { Card } from "../../../layouts/tailwind/common";
 // import { getFinancialYears } from "../utils";
 import { BudgetDetailResponse, BudgetType } from "../services/dataTypes";
 
