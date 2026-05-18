@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --dpi-scale: 1; /* JS will update this */
+    --resolution-scale: 1;
+
+    /* Base colors */
+    --background: 220 33% 98%; /* #F8F9FA */
+    --foreground: 220 14% 20%; /* #2D3748 */
+    --card: 220 33% 98%; /* #F8F9FA */
+    --card-foreground: 220 14% 20%; /* #2D3748 */
+    --popover: 220 33% 98%; /* #F8F9FA */
+    --popover-foreground: 220 14% 20%; /* #2D3748 */
+
+    /* Truboard Primary Colors */
+    --truboard-primary-100: 220 33% 98%; /* #F8F9FA */
+    --truboard-primary-200: 216 24% 89%; /* #DCE1E8 */
+    --truboard-primary-300: 217 22% 80%; /* #C1C8D6 */
+    --truboard-primary-400: 217 23% 71%; /* #A5B0C3 */
+    --truboard-primary-500: 219 24% 62%; /* #8A97B1 */
+    --truboard-primary-600: 219 31% 53%; /* #6E7F9F */
+    --truboard-primary-700: 219 41% 44%; /* #53668D */
+    --truboard-primary-800: 219 54% 35%; /* #374E7A */
+    --truboard-primary-900: 219 58% 26%; /* #1C3568 */
+    --truboard-primary-950: 220 100% 17%; /* #001D56 */
+    --truboard-primary: 220 100% 17%; /* #001D56 */
+
+    /* Truboard Other Colors */
+    --truboard-secondary: 25 90% 59%; /* #F58538 */
+    --truboard-accent: 0 0% 91%; /* #E8E8E8 */
+    --truboard-disabled: 0 0% 65%; /* #A6A2A2 */
+    --truboard-warning: 39 80% 65%; /* #EDB95E */
+    --truboard-dimmed: 0 0% 44%; /* #707070 */
+    --truboard-dark: 210 9% 31%; /* #495057 */
+    --truboard-highlight: 219 100% 75% 40%; /* #82ACFF66 */
+
+    --accent: 0 0% 91%; /* #E8E8E8 */
+    --accent-foreground: 220 14% 20%; /* #2D3748 */
+
+    --muted: 0 0% 91%; /* #E8E8E8 */
+    --muted-foreground: 0 0% 45%; /* #737373 */
+
+    --destructive: 0 84% 60%; /* #E11D48 */
+    --destructive-foreground: 0 0% 98%; /* #FAFAFA */
+
+    --warning: 39 80% 65%; /* #EDB95E */
+    --dimmed: 0 0% 44%; /* #707070 */
+    --dark: 210 9% 31%; /* #495057 */
+    --highlight: 219 100% 75% 40%; /* #82ACFF66 */
+
+    --border: 220 13% 91%; /* #E8E8F0 */
+    --input: 220 13% 91%; /* #E8E8F0 */
+    --ring: 220 14% 20%; /* #2D3748 */
+
+    /* Spacing - Using rem for better DPI scaling */
+    --spacing-xxs: 0.125rem; /* 2px */
+    --spacing-xs: 0.25rem; /* 4px */
+    --spacing-sm: 0.375rem; /* 6px */
+    --spacing-md: 0.5rem; /* 8px */
+    --spacing-lg: 0.625rem; /* 10px */
+    --spacing-xl: 0.75rem; /* 12px */
+    --spacing-xxl: 1rem; /* 16px */
+
+    /* Font Sizes - Using rem for better DPI scaling */
+    --font-xxs: 0.5rem; /* 8px */
+    --font-xs: 0.625rem; /* 10px */
+    --font-sm: 0.75rem; /* 12px */
+    --font-md: 0.875rem; /* 14px */
+    --font-lg: 1rem; /* 16px */
+    --font-xl: 1.25rem; /* 20px */
+    --font-xxl: 1.5rem; /* 24px */
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 220 100% 17%; /* #001D56 */
+    --foreground: 220 33% 98%; /* #F8F9FA */
+    --card: 220 100% 17%; /* #001D56 */
+    --card-foreground: 220 33% 98%; /* #F8F9FA */
+    --popover: 220 100% 17%; /* #001D56 */
+    --popover-foreground: 220 33% 98%; /* #F8F9FA */
+
+    /* Dark mode primary is inverted */
+    --primary: 220 33% 98%; /* #F8F9FA */
+    --primary-foreground: 220 100% 17%; /* #001D56 */
+
+    --secondary: 25 90% 59%; /* #F58538 */
+    --secondary-foreground: 220 33% 98%; /* #F8F9FA */
+
+    --muted: 220 14% 20%; /* #2D3748 */
+    --muted-foreground: 220 33% 98%; /* #F8F9FA */
+
+    --accent: 220 14% 20%; /* #2D3748 */
+    --accent-foreground: 220 33% 98%; /* #F8F9FA */
+
+    --destructive: 0 63% 31%; /* #8B1A1A */
+    --destructive-foreground: 220 33% 98%; /* #F8F9FA */
+
+    --border: 220 14% 20%; /* #2D3748 */
+    --input: 220 14% 20%; /* #2D3748 */
+    --ring: 220 33% 98%; /* #F8F9FA */
+
+    /* Keeping your specific dark mode colors */
+    --warning: 39 80% 65%; /* #EDB95E */
+    --dimmed: 0 0% 44%; /* #707070 */
+    --dark: 210 9% 31%; /* #495057 */
+    --highlight: 219 100% 75% 40%; /* #82ACFF66 */
+  }
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

@@ -1,0 +1,32 @@
+version: '3.7'
+
+services:
+  unified-dashboard-backend-prod:
+    container_name: unified-dashboard-backend-prod
+    hostname: unified.dashboard.backend.prod
+    image: docker-registry.trugreen.ai/unified-dashboard-prod-api:20251209.1
+    pull_policy: always
+    restart: unless-stopped
+    volumes:
+      - ./.env:/app/.env  # Mount environment file
+    env_file:
+      - ./.env            # Load environment variables
+    # expose:
+    #   - "8000"
+    ports:
+      - "8038:8000"      
+    networks:
+      - trugreen
+
+  unified-dashboard-app-frontend-prod:
+    container_name: unified-dashboard-app-frontend-prod
+    hostname: unified.dashboard.frontend.prod
+    image: docker-registry.trugreen.ai/unified-dashboard-prod-frontend:20251209.1
+    networks:
+      - trugreen
+    restart: unless-stopped
+
+# Shared network so it can talk to IDP or other internal services
+networks:
+  trugreen:
+    external: true

@@ -1,0 +1,105 @@
+trigger:
+  - dashboard/unified-dev
+
+pool: Devops-Selfhosted
+variables:
+  tag: "$(Build.BuildId)"
+
+stages:
+  - stage: Build
+    displayName: Build image
+    jobs:
+      - job: Build
+        displayName: Build
+        steps:
+          - task: Bash@3
+            inputs:
+              targetType: "inline"
+              script: |
+                pwd
+                ls -a
+            displayName: "Environment Check"
+
+          - task: DownloadSecureFile@1
+            name: envFile
+            inputs:
+              secureFile: ".unified-dashboard-app-frontend-dev.env"
+
+          - task: CopyFiles@2
+            inputs:
+              SourceFolder: "$(Agent.TempDirectory)"
+              Contents: ".unified-dashboard-app-frontend-dev.env"
+              TargetFolder: "$(Build.Repository.LocalPath)"
+          - task: Bash@3
+            inputs:
+              targetType: "inline"
+              script: "sudo mv .unified-dashboard-app-frontend-dev.env .env"
+
+          - task: npmAuthenticate@0
+            inputs:
+              workingFile: ".npmrc"
+            displayName: "Authenticate"
+          - task: NodeTool@0
+            inputs:
+              versionSpec: "20.14.0"
+            displayName: "Install Node.js"
+          - task: Bash@3
+            inputs:
+              targetType: "inline"
+              script: "sudo docker system prune -af"
+
+          - task: Npm@1
+            inputs:
+              command: "install"
+            displayName: "npm install"
+          - task: Npm@1
+            inputs:
+              command: "custom"
+              customCommand: "list"
+            displayName: "npm list"
+          - task: Npm@1
+            inputs:
+              command: "custom"
+              customCommand: "run build"
+            displayName: "npm run build"
+          - task: Bash@3
+            inputs:
+              targetType: "inline"
+              script: |
+                pwd
+                ls -a
+            displayName: "Environment Check"
+
+          - task: Bash@3
+            inputs:
+              targetType: "inline"
+              script: "sudo docker build . -t unified-dashboard-app-frontend-dev"
+
+          - task: Bash@3
+            inputs:
+              targetType: "inline"
+              script: "docker save --output unified-dashboard-app-frontend-dev.tar unified-dashboard-app-frontend-dev"
+            displayName: "Build Image"
+
+          # - task: CopyPublishBuildArtifacts@1
+          #   inputs:
+          #     Contents: |
+          #       docker-compose.yml
+          #       trugreen-frontend.tar
+          #     ArtifactName: "trugreen-frontend-dev-build"
+          #     ArtifactType: "Container"
+          #   displayName: "Publish Artifact"
+
+          - task: CopyFiles@1
+            inputs:
+              Contents: |
+                docker-compose.yml
+                unified-dashboard-app-frontend-dev.tar
+              TargetFolder: "$(Build.StagingDirectory)"
+              OverWrite: true
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              PathtoPublish: "$(Build.ArtifactStagingDirectory)"
+              ArtifactName: "unified-dashboard-app-frontend-dev-build"
+              publishLocation: "Container"

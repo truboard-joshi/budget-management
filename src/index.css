@@ -1,0 +1,205 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+
+/* Hide chart LabelList in UI when showValues is false, but always show during image export */
+.labels-hidden .recharts-label-list {
+  visibility: hidden;
+}
+.exporting .recharts-label-list {
+  visibility: visible !important;
+}
+
+:root {
+  font-family: "Roboto", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-color: #242424;
+  margin: 0 auto;
+  padding: 0 auto;
+  /* overflow: hidden; */
+  /* Ensure root uses viewport units that respect DPI */
+  /* min-height: 100vh;
+  width: 100%; */
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+  /* display: flex; */
+  /* place-items: center; */
+  /* min-width: 320px;
+  min-height: 100vh; */
+  /* Ensure proper box-sizing for DPI scaling */
+  box-sizing: border-box;
+  /* Use system default DPI scaling */
+  zoom: 1;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  /* border-radius: 8px; */
+  border: 1px solid transparent;
+  /* padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500; */
+  font-family: inherit;
+  /* // background-color: #1a1a1a */
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: transparent;
+}
+button:focus,
+button:focus-visible {
+  outline: 0px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #001d56;
+  }
+  /* button {
+    background-color: #f9f9f9;
+  } */
+}
+
+.disabled-small-text {
+  font: "normal normal 400 12px/14px Roboto, sans-serif";
+  color: #707070;
+}
+
+/* Reduce font size for individual cells */
+.dsg-container {
+  height: calc(100vh - 220px) !important;
+}
+.dsg-cell-header {
+  text-align: right !important;
+}
+.dsg-cell {
+  justify-content: end !important;
+  font-size: 12px !important;
+  color: #111111 !important;
+}
+.dsg-input {
+  text-align: right !important;
+  font-size: 14px !important;
+  color: #111111 !important;
+}
+
+/* in your global.css or component's module.css */
+.hide-scrollbar::-webkit-scrollbar {
+  height: 5px;
+  display: none;
+}
+.hide-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 5px;
+}
+.hide-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* vegetation classes */
+.lowVegetation {
+  background-color: #dcfce7;
+  color: #166534;
+}
+.mediumVegetation {
+  background-color: #4ade80;
+  color: #ffffff;
+}
+.highVegetation {
+  background-color: #15803d;
+  color: #ffffff;
+}
+.noDataVegetation {
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.export-padding-comparison {
+  padding-right: 15px !important; /* Adjust value as needed */
+  background-color: #ffffff; /* optional to prevent transparency */
+}
+
+/* Default for 1920px */
+html {
+  --resolution-scale: 1;
+  /* Prevent text inflation on high DPI displays */
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  /* Improve font rendering on Windows */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  font-size: calc(16px * var(--dpi-scale) * var(--resolution-scale));
+}
+
+/* 1600px screens */
+@media (max-width: 1600px) {
+  html {
+    --resolution-scale: 0.95;
+  }
+}
+
+/* 1440px screens */
+@media (max-width: 1440px) {
+  html {
+    --resolution-scale: 0.9;
+  }
+}
+
+/* 1366px screens */
+@media (max-width: 1366px) {
+  html {
+    --resolution-scale: 0.85;
+  }
+}
+
+/* 1280px screens */
+@media (max-width: 1280px) {
+  html {
+    --resolution-scale: 0.8;
+  }
+}
+
+@media screen and (-webkit-min-device-pixel-ratio: 1.5), screen and (min-resolution: 144dpi), screen and (min-resolution: 1.5dppx) {
+  body {
+    /* Adjust if needed - currently letting browser handle it naturally */
+    font-size: 100%;
+  }
+}
+
+/* DPI-aware adjustments for high DPI displays */
+@media screen and (-webkit-min-device-pixel-ratio: 1.5), screen and (min-resolution: 144dpi), screen and (min-resolution: 1.5dppx) {
+  #root {
+    /* Ensure consistent sizing on high DPI displays */
+    font-size: 100%;
+  }
+}
